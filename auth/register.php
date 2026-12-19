@@ -45,9 +45,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <div class="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
 
         <h1 class="text-2xl font-bold text-center mb-6">
-            Create Account
+           system manegement
         </h1>
-
+      <p>Create Account</p>
         <?php if ($error): ?>
             <p class="text-red-500 mb-4">
                 <?= $error ?>
