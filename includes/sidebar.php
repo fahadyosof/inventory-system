@@ -18,6 +18,9 @@
         <a href="/inventory-system/categories/index.php" class="block hover:text-blue-400">
             Categories
         </a>
+        <a href="/inventory-system/suppliers/index.php" class="block hover:text-blue-400">
+    Suppliers
+</a>
 
         <a href="/inventory-system/purchases/index.php" class="block hover:text-blue-400">
             Purchases

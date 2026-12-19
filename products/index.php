@@ -122,6 +122,7 @@ require_once "../includes/header.php";
                             <th class="p-4">Category</th>
                             <th class="p-4">Price</th>
                             <th class="p-4">Stock</th>
+                            <th class="p-4">Actions</th>
                         </tr>
                     </thead>
 
@@ -139,13 +140,26 @@ require_once "../includes/header.php";
                                 <td class="p-4">
                                     <?= htmlspecialchars($product["category_name"] ?? "No Category") ?>
                                 </td>
+<td class="p-4">
+$<?=number_format($product["price"], 2) ?>
+</td>
+<td class="p-4"><?= $product["stock"] ?></td>
+<td class="p-4 flex gap-3">
 
-                                <td class="p-4">
-                                    $<?= number_format($product["price"], 2) ?>
-                                </td>
+    <a href="edit.php?id=<?= $product['id'] ?>"
+       class="text-blue-600 hover:underline">
+        Edit
+    </a>
 
-                                <td class="p-4"><?= $product["stock"] ?></td>
-                            </tr>
+    <a href="delete.php?id=<?= $product['id'] ?>"
+       onclick="return confirm('Are you sure you want to delete this product?')"
+       class="text-red-600 hover:underline">
+        Delete
+    </a>
+
+</td>
+</td>
+</tr>
 
                         <?php endwhile; ?>
 
