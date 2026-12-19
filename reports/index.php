@@ -16,7 +16,7 @@ $salesTotal = $sales->fetch_assoc()['total'] ?? 0;
 $purchases = $conn->query(
     "SELECT SUM(total_amount) AS total FROM purchases"
 );
-$purchasesTotal = $purchases->fetch_assoc()['total'] ?? 0;
+$purchasesTotal = $purch    ases->fetch_assoc()['total'] ?? 0;
 
 // Total Products
 $products = $conn->query(
