@@ -66,7 +66,7 @@ $profit = $salesTotal - $purchasesTotal;
                     $<?= number_format($salesTotal, 2) ?>
                 </p>
             </div>
-
+    
             <div class="bg-white p-6 rounded-lg shadow">
                 <h3 class="text-gray-500">Total Purchases</h3>
                 <p class="text-2xl font-bold text-blue-600 mt-2">
@@ -83,7 +83,8 @@ $profit = $salesTotal - $purchasesTotal;
 
             <div class="bg-white p-6 rounded-lg shadow">
                 <h3 class="text-gray-500">Total Customers</h3>
-                <p class="text-2xl font-bold text-purple-600 mt-2">
+                <p class="text-2xl fo
+            nt-bold text-purple-600 mt-2">
                     <?= number_format($customersTotal) ?>
                 </p>
             </div>
