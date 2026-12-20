@@ -90,7 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 // Get Customers
 $customers = $conn->query(
-    "SELECT id, full_name FROM customers ORDER BY full_name ASC"
+    "SELECT id, name FROM customers ORDER BY name ASC"
 );
 
 // Get Products
@@ -101,7 +101,7 @@ $products = $conn->query(
 // Get Sales
 $sales = $conn->query(
     "SELECT sales.*,
-            customers.full_name AS customer_name,
+            customers.name AS customer_name,
             products.name AS product_name,
             sale_items.quantity,
             sale_items.unit_price
@@ -147,7 +147,7 @@ $sales = $conn->query(
 
                         <?php while ($customer = $customers->fetch_assoc()): ?>
                             <option value="<?= $customer['id'] ?>">
-                                <?= htmlspecialchars($customer['full_name']) ?>
+                                <?= htmlspecialchars($customer['name']) ?>
                             </option>
                         <?php endwhile; ?>
 
@@ -174,16 +174,11 @@ $sales = $conn->query(
                 <div>
                     <label class="block mb-2">Quantity</label>
 
-                    <input type="number"
-                           name="quantity"
-                           min="1"
-                           required
-                           class="w-full border p-2 rounded">
+                    <input type="number" name="quantity" min="1" required class="w-full border p-2 rounded">
                 </div>
 
                 <div class="flex items-end">
-                    <button type="submit"
-                            class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
                         Save Sale
                     </button>
                 </div>
