@@ -1,3 +1,4 @@
+
 <?php
 
 require_once "../config/database.php";
@@ -90,7 +91,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 // Get Customers
 $customers = $conn->query(
-    "SELECT id, full_name FROM customers ORDER BY full_name ASC"
+    "SELECT id, name FROM customers ORDER BY name ASC"
 );
 
 // Get Products
@@ -101,7 +102,7 @@ $products = $conn->query(
 // Get Sales
 $sales = $conn->query(
     "SELECT sales.*,
-            customers.full_name AS customer_name,
+            customers.name AS customer_name,
             products.name AS product_name,
             sale_items.quantity,
             sale_items.unit_price
@@ -147,7 +148,7 @@ $sales = $conn->query(
 
                         <?php while ($customer = $customers->fetch_assoc()): ?>
                             <option value="<?= $customer['id'] ?>">
-                                <?= htmlspecialchars($customer['full_name']) ?>
+                                <?= htmlspecialchars($customer['name']) ?>
                             </option>
                         <?php endwhile; ?>
 

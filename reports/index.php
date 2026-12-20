@@ -16,7 +16,7 @@ $salesTotal = $sales->fetch_assoc()['total'] ?? 0;
 $purchases = $conn->query(
     "SELECT SUM(total_amount) AS total FROM purchases"
 );
-$purchasesTotal = $purch    ases->fetch_assoc()['total'] ?? 0;
+$purchasesTotal = $purchases->fetch_assoc()['total'] ?? 0;
 
 // Total Products
 $products = $conn->query(
@@ -66,7 +66,7 @@ $profit = $salesTotal - $purchasesTotal;
                     $<?= number_format($salesTotal, 2) ?>
                 </p>
             </div>
-    
+
             <div class="bg-white p-6 rounded-lg shadow">
                 <h3 class="text-gray-500">Total Purchases</h3>
                 <p class="text-2xl font-bold text-blue-600 mt-2">
@@ -83,8 +83,7 @@ $profit = $salesTotal - $purchasesTotal;
 
             <div class="bg-white p-6 rounded-lg shadow">
                 <h3 class="text-gray-500">Total Customers</h3>
-                <p class="text-2xl fo
-            nt-bold text-purple-600 mt-2">
+                <p class="text-2xl font-bold text-purple-600 mt-2">
                     <?= number_format($customersTotal) ?>
                 </p>
             </div>
