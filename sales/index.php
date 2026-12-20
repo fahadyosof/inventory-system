@@ -1,4 +1,3 @@
-
 <?php
 
 require_once "../config/database.php";
@@ -175,16 +174,11 @@ $sales = $conn->query(
                 <div>
                     <label class="block mb-2">Quantity</label>
 
-                    <input type="number"
-                           name="quantity"
-                           min="1"
-                           required
-                           class="w-full border p-2 rounded">
+                    <input type="number" name="quantity" min="1" required class="w-full border p-2 rounded">
                 </div>
 
                 <div class="flex items-end">
-                    <button type="submit"
-                            class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
                         Save Sale
                     </button>
                 </div>
