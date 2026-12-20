@@ -6,36 +6,99 @@ require_once "../includes/auth.php";
 
 $error = "";
 
+// Login protection settings
+$maxAttempts = 5;
+$lockoutTime = 15 * 60;
+
+// Initialize login attempts
+if (!isset($_SESSION["login_attempts"])) {
+    $_SESSION["login_attempts"] = 0;
+}
+
+if (!isset($_SESSION["lockout_until"])) {
+    $_SESSION["lockout_until"] = 0;
+}
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
-    $stmt = $conn->prepare(
-        "SELECT id, username, password FROM users WHERE email = ?"
-    );
+    // Check if account is locked
+    if (time() < $_SESSION["lockout_until"]) {
 
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
+        $remaining = $_SESSION["lockout_until"] - time();
 
-    $result = $stmt->get_result();
+        $minutes = ceil($remaining / 60);
 
-    if ($result->num_rows === 1) {
+        $error = "Too many failed attempts. Try again in " . $minutes . " minutes.";
 
-        $user = $result->fetch_assoc();
+    } else {
 
-        if (password_verify($password, $user["password"])) {
+        // Reset expired lockout
+        if ($_SESSION["lockout_until"] > 0) {
+            $_SESSION["login_attempts"] = 0;
+            $_SESSION["lockout_until"] = 0;
+        }
 
-            $_SESSION["user_id"] = $user["id"];
-            $_SESSION["username"] = $user["username"];
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === "") {
 
-            header("Location: ../dashboard/index.php");
-            exit();
+            $error = "Please enter a valid email and password.";
 
+        } else {
+
+            $stmt = $conn->prepare(
+                "SELECT id, username, password FROM users WHERE email = ?"
+            );
+
+            $stmt->bind_param("s", $email);
+            $stmt->execute();
+
+            $result = $stmt->get_result();
+
+            if ($result->num_rows === 1) {
+
+                $user = $result->fetch_assoc();
+
+                if (password_verify($password, $user["password"])) {
+
+                    // Regenerate session ID
+                    session_regenerate_id(true);
+
+                    // Reset failed attempts
+                    $_SESSION["login_attempts"] = 0;
+                    $_SESSION["lockout_until"] = 0;
+
+                    // Save user session
+                    $_SESSION["user_id"] = $user["id"];
+                    $_SESSION["username"] = $user["username"];
+
+                    header("Location: ../dashboard/index.php");
+                    exit();
+
+                }
+            }
+
+            // Failed login
+            $_SESSION["login_attempts"]++;
+
+            if ($_SESSION["login_attempts"] >= $maxAttempts) {
+
+                $_SESSION["lockout_until"] = time() + $lockoutTime;
+
+                $error = "Too many failed attempts. Login is blocked for 15 minutes.";
+
+            } else {
+
+                $remainingAttempts = $maxAttempts - $_SESSION["login_attempts"];
+
+                $error = "Invalid email or password! "
+                    . $remainingAttempts
+                    . " attempts remaining.";
+
+            }
         }
     }
-
-    $error = "Invalid email or password!";
 }
 
 ?>
@@ -59,7 +122,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <?php if ($error): ?>
             <p class="text-red-500 mb-4">
-                <?= $error ?>
+                <?= htmlspecialchars($error) ?>
             </p>
         <?php endif; ?>
 
