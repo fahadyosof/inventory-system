@@ -69,16 +69,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             $stmt->bind_param("sss", $username, $email, $password);
 
-            if ($stmt->execute()) {
+          if ($stmt->execute()) {
 
-                header("Location: login.php");
-                exit();
+    header("Location: login.php");
+    exit();
 
-            } else {
+} else {
 
-                $error = "Registration failed. Please try again.";
+    $error = "Registration failed: " . $stmt->error;
 
-            }
+}
         }
     }
 }
@@ -174,15 +174,14 @@ document.getElementById("passwordToggleButton").addEventListener("click", functi
 });
 </script>
 
-            <!-- <button
-                type="submit"
-                class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700"
-            >
-                Register
-            </button>
+          <button
+    type="submit"
+    class="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700"
+>
+    Register
+</button>
 
-        </form> -->
-
+</form>
         <p class="text-center mt-5 text-gray-600">
             Already have an account?
             <a href="login.php" class="text-blue-600">Login</a>

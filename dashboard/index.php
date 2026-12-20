@@ -97,6 +97,7 @@ require_once "../includes/header.php";
             </div>
             <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl">
                 🗂️
+                <!-- Sida INNER JOIN laba table isugu xiro. -->
             </div>
         </div>
         <p class="text-xs text-gray-400 mt-5">Available product categories</p>
